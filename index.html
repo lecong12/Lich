@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#8f1d14">
+<title>Lịch Gia Tiên - Lịch âm dương và Sổ ngày giỗ</title>
+<link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header class="top">
+  <div class="brand">🏮 <b>Lịch Gia Tiên</b><span class="sub">Lịch âm dương · Sổ ngày giỗ</span></div>
+  <nav class="tabs" role="tablist">
+    <button data-tab="to" class="on"><i>📜</i>Tờ lịch</button>
+    <button data-tab="thang"><i>🗓</i>Lịch tháng</button>
+    <button data-tab="so"><i>🕯</i>Sổ gia tiên</button>
+    <button data-tab="doi"><i>🔄</i>Đổi ngày</button>
+  </nav>
+</header>
+
+<main>
+  <!-- TỜ LỊCH -->
+  <section id="tab-to" class="tab on">
+    <div class="dieu-huong no-print">
+      <button class="btn" id="to-lui" title="Hôm trước (phím ←)">‹ <span class="chu">Hôm trước</span></button>
+      <button class="btn chinh" id="to-nay">Hôm nay</button>
+      <input type="date" id="to-chon" aria-label="Chọn ngày">
+      <button class="btn" id="to-toi" title="Hôm sau (phím →)"><span class="chu">Hôm sau</span> ›</button>
+      <button class="btn" id="to-in" title="In tờ lịch">🖨 In</button>
+    </div>
+    <article class="to-lich" id="to-lich"></article>
+  </section>
+
+  <!-- LỊCH THÁNG -->
+  <section id="tab-thang" class="tab">
+    <div class="dieu-huong no-print">
+      <button class="btn" id="th-lui">‹ <span class="chu">Tháng trước</span></button>
+      <h2 id="th-ten"></h2>
+      <button class="btn" id="th-toi"><span class="chu">Tháng sau</span> ›</button>
+      <button class="btn" id="th-nay">Tháng này</button>
+    </div>
+    <div class="luoi" id="th-luoi"></div>
+    <p class="chu-thich">
+      <span><i class="cham hd"></i>Ngày hoàng đạo</span>
+      <span><i class="cham hk"></i>Ngày hắc đạo</span>
+      <span>🕯 Ngày giỗ trong sổ</span>
+      <span>🏮 Lễ Tết</span>
+      <span><b class="vang">1/10</b> Mùng 1, rằm</span>
+    </p>
+  </section>
+
+  <!-- SỔ GIA TIÊN -->
+  <section id="tab-so" class="tab">
+    <div class="hai-cot">
+      <div class="the" id="so-form">
+        <h3 id="f-tieu-de">Ghi thêm người vào sổ</h3>
+        <div class="o2">
+          <label>Quan hệ<input id="f-qh" placeholder="Ông nội, Bà ngoại, Cha..." list="ds-qh"></label>
+          <label>Họ tên<input id="f-ten" placeholder="Nguyễn Văn A"></label>
+        </div>
+        <datalist id="ds-qh"><option>Cụ ông</option><option>Cụ bà</option><option>Ông nội</option><option>Bà nội</option><option>Ông ngoại</option><option>Bà ngoại</option><option>Cha</option><option>Mẹ</option><option>Bác</option><option>Chú</option><option>Cô</option><option>Dì</option><option>Anh</option><option>Chị</option><option>Em</option></datalist>
+        <div class="o3">
+          <label>Ngày mất (âm)<select id="f-ngay"></select></label>
+          <label>Tháng mất (âm)<select id="f-thang"></select></label>
+          <label>Năm mất<input id="f-nam" inputmode="numeric" placeholder="vd 2019"></label>
+        </div>
+        <div class="o2">
+          <label>Hưởng thọ<input id="f-tho" inputmode="numeric" placeholder="vd 85"></label>
+          <label>Nơi an táng<input id="f-mo" placeholder="Nghĩa trang..."></label>
+        </div>
+        <label>Ghi chú (mâm cúng, ai lo giỗ...)<textarea id="f-ghi" rows="2"></textarea></label>
+        <p class="nho-chu">Năm mất ghi theo năm âm lịch nếu nhớ được, để tính đúng Giỗ đầu, Giỗ hết. Bỏ trống vẫn nhắc giỗ hằng năm.</p>
+        <div class="hang-nut">
+          <button class="btn chinh" id="f-luu">Ghi vào sổ</button>
+          <button class="btn" id="f-huy" hidden>Huỷ sửa</button>
+        </div>
+      </div>
+
+      <div class="the">
+        <h3>Ngày giỗ sắp tới</h3>
+        <div id="so-ds"><p class="mo">Sổ chưa có ai.</p></div>
+        <div class="hang-nut no-print">
+          <button class="btn" id="so-ics">📅 Thêm vào lịch điện thoại (.ics)</button>
+          <button class="btn" id="so-in">🖨 In sổ</button>
+          <button class="btn" id="so-xuat">⬇ Sao lưu sổ</button>
+          <label class="btn">⬆ Nạp bản sao lưu<input type="file" id="so-nap" accept=".json,application/json" hidden></label>
+        </div>
+        <label class="kiem no-print"><input type="checkbox" id="so-le" checked> Kèm Lễ Tết (Giao thừa, Vu Lan, ông Táo...)</label>
+        <label class="kiem no-print"><input type="checkbox" id="so-ram"> Kèm rằm và mùng 1</label>
+        <div class="nhac no-print"><span>Nhắc trước ngày giỗ (8h sáng):</span>
+          <label class="kiem"><input type="checkbox" data-nhac="30"> 30 ngày</label>
+          <label class="kiem"><input type="checkbox" data-nhac="15"> 15 ngày</label>
+          <label class="kiem"><input type="checkbox" data-nhac="7"> 7 ngày</label>
+          <label class="kiem"><input type="checkbox" data-nhac="3"> 3 ngày</label>
+          <span class="nho-chu">Sáng hôm giỗ luôn có nhắc lúc 7h. Đổi lựa chọn xong bấm lại "Thêm vào lịch điện thoại".</span></div>
+        <details class="no-print"><summary>Cách thêm vào điện thoại</summary>
+          <p class="nho-chu"><b>iPhone:</b> bấm "Thêm vào lịch điện thoại", mở file vừa tải, chọn Thêm tất cả. <b>Android (Google Lịch):</b> Google bỏ qua giờ nhắc trong file, nên làm thế này: vào calendar.google.com trên máy tính, tạo một lịch mới tên "Sổ Gia Tiên", vào Cài đặt, Nhập và xuất, nhập file .ics vào đúng lịch đó. Sau đó mở cài đặt lịch "Sổ Gia Tiên", mục Thông báo sự kiện cả ngày, thêm nhắc trước 30 ngày, 15 ngày (tối đa 4 tuần). Khi sửa sổ thì tải file mới và nhập lại.</p>
+        </details>
+      </div>
+    </div>
+
+    <div class="the">
+      <h3>Lễ Tết sắp tới</h3>
+      <div id="so-le-ds"></div>
+      <p class="nho-chu">Cách tính theo tục lệ phổ biến: giỗ theo tháng âm thường (năm có tháng nhuận trùng thì làm ở tháng đầu); mất ngày 30 mà năm đó tháng thiếu thì làm ngày 29; chiều hôm trước ngày giỗ là lễ Tiên thường. Mỗi vùng có thể khác, gia đình theo nếp nhà mình là chính.</p>
+    </div>
+  </section>
+
+  <!-- ĐỔI NGÀY -->
+  <section id="tab-doi" class="tab">
+    <div class="hai-cot">
+      <div class="the">
+        <h3>Âm lịch sang dương lịch</h3>
+        <div class="o3">
+          <label>Ngày âm<select id="d-ngay"></select></label>
+          <label>Tháng âm<select id="d-thang"></select></label>
+          <label>Năm âm<select id="d-nam"></select></label>
+        </div>
+        <label class="kiem"><input type="checkbox" id="d-nhuan"> Tháng nhuận</label>
+        <div id="d-kq" class="ket-qua"></div>
+      </div>
+      <div class="the">
+        <h3>Dương lịch sang âm lịch</h3>
+        <label>Ngày dương<input type="date" id="d2-ngay"></label>
+        <div id="d2-kq" class="ket-qua"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="chan no-print">
+  <span id="pham-vi"></span> · Dữ liệu lưu ngay trên máy này (không gửi đi đâu). Nhớ bấm "Sao lưu sổ" khi đổi máy.
+</footer>
+<div id="toast" role="status"></div>
+
+<script src="./data/lich.js"></script>
+<script src="./app.js"></script>
+</body>
+</html>
